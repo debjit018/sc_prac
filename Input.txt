@@ -1,0 +1,75 @@
+Program (a) reads input, so here are standard test inputs. I ran every one, and the results shown are what the program prints. Enter the first line at the "elements" prompt and the second at the "membership values" prompt.
+
+**Convex sets**
+
+1. Triangular
+   - Elements: `1 2 3 4 5`
+   - Memberships: `0.2 0.6 1.0 0.6 0.2`
+   - Result: CONVEX
+2. Trapezoidal (flat top)
+   - Elements: `10 20 30 40 50 60`
+   - Memberships: `0 0.5 1 1 0.5 0`
+   - Result: CONVEX
+3. Only increasing ("tall")
+   - Elements: `1 2 3 4 5`
+   - Memberships: `0.1 0.3 0.5 0.7 1.0`
+   - Result: CONVEX
+4. Only decreasing ("cold")
+   - Elements: `0 1 2 3 4`
+   - Memberships: `1.0 0.8 0.5 0.2 0`
+   - Result: CONVEX
+5. Constant
+   - Elements: `1 2 3 4`
+   - Memberships: `0.5 0.5 0.5 0.5`
+   - Result: CONVEX
+6. "Comfortable temperature" (°C)
+   - Elements: `10 15 20 25 30 35 40`
+   - Memberships: `0 0.25 0.5 1 0.5 0.25 0`
+   - Result: CONVEX
+
+**Non-convex sets**
+
+7. Two humps
+   - Elements: `1 2 3 4 5 6 7`
+   - Memberships: `0.2 0.8 0.4 0.3 0.9 0.6 0.1`
+   - Result: NON-CONVEX, because μ(3) = 0.4 < min(0.8, 0.9)
+8. Valley (U-shape)
+   - Elements: `1 2 3 4 5`
+   - Memberships: `1.0 0.6 0.2 0.6 1.0`
+   - Result: NON-CONVEX, because μ(2) = 0.6 < min(1, 1)
+9. Small dip between two peaks
+   - Elements: `1 2 3 4 5`
+   - Memberships: `0.5 1.0 0.9 1.0 0.5`
+   - Result: NON-CONVEX, because μ(3) = 0.9 < min(1, 1). Even a tiny dip makes a set non-convex.
+
+**Edge case**
+
+10. Single element
+    - Elements: `5`
+    - Memberships: `0.7`
+    - Result: CONVEX
+
+**Invalid inputs (each one stops with an error message)**
+
+11. Elements out of order
+    - Elements: `3 2 1`
+    - Memberships: `0.1 0.5 0.2`
+    - Error: "Elements must be in strictly increasing order"
+12. Membership value above 1
+    - Elements: `1 2 3`
+    - Memberships: `0.2 1.4 0.3`
+    - Error: "Membership values must lie in [0, 1]"
+13. Different counts
+    - Elements: `1 2 3 4`
+    - Memberships: `0.2 0.5 0.3`
+    - Error: "Number of elements and membership values must be equal"
+
+**Program (b)** takes no input, because the XOR table is fixed in the code. To show it fails from any starting point, change these lines near the top and run it again. I tested all three:
+
+| Change | Result |
+| --- | --- |
+| `eta = 0.5` | Never converges, 3–4 errors every epoch |
+| `w = np.array([0.5, -0.5])` and `b = 0.2` | Never converges, 3–4 errors every epoch |
+| `eta = 0.1`, `w = np.array([1.0, 1.0])`, `b = -1.0` | Never converges, at least 1 error every epoch |
+
+Don't change the targets to AND or OR in (b). The loop check would then wrongly print "NEVER converge" even after the perceptron has learned them. For AND and OR, use the Experiment 8 program in your lab record instead.
